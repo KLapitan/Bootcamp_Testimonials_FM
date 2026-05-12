@@ -3,7 +3,9 @@ import { useEffect, useState } from "react"
 const Testimonials  = () => {
 const [testimonials,setTestimonials] = useState([])
 
+const [itemIndex, setItemIndex] =useState(0)
 
+let activeTestimony = testimonials?.[itemIndex]
 
 
 useEffect(() => {
@@ -28,31 +30,56 @@ useEffect(() => {
 },[])
 
 
+const handleNext =() => {
+setItemIndex( (prev) => (prev + 1) % testimonials.length )
+
+}
+
+//  
+const handlePrevious = () => {
+setItemIndex((prev) => (prev - 1 + testimonials.length ) % testimonials.length)
+}
+
 return(
 <main  className="h-auto">
 <section className="h-screen flex flex-col justify-between ">
 
-{/* background with image */}
-<div className=" border bg-[url('/images/pattern-bg.svg')] w-full h-100  bg-size-[90%] bg-no-repeat bg-center  flex justify-center items-center">
 
-<div className="border h-65 w-65 place-self-center flex flex-row overflow-hidden mt-9 shadow-lg">
-    {testimonials.map((logo) => (
-      <img key={logo.id} src={logo.image} alt="logo.name" className="w-full h-full "/>
-    ))}
+<div className=" border  w-full h-100    flex justify-center items-center">
+{/* background with image  */}
+<div className="border w-90 h-auto relative">
+    <picture>
+    <img src="/images/pattern-bg.svg" alt="background" className=" w-full h-full" />
+    
+    </picture>
+ 
 
+{/* holding the 2 picture with overflowidden to hide the one */}
+
+<div className="absolute top-8 left-8 border h-70  w-70 place-self-center flex flex-row   shadow-lg">
+
+      <img key={activeTestimony?.id} src={activeTestimony?.image} alt="logo.name" className="w-full h-full relative "/>
+    
+ <div className="absolute -bottom-8 left-10">
+    <button className="w-15 h-15 bg-white  rounded-tl-full rounded-bl-full" onClick={handleNext}>next</button>
+    <button className="w-15 h-15 bg-white rounded-br-full rounded-tr-full" onClick={handlePrevious}>prev</button>
+  </div>
+</div>
 </div>
 
 </div>
 
 {/* the qoutaion with description */}
-<div className="h-auto border">
-    <ul className="h-auto flex flex-row border w-50 overflow-hidden ">
-  {testimonials.map((item) => (
-    <li key={item.id}>
-    
-    {item.name}</li>
-  ))}
-    </ul>
+<div className="h-auto w-auto border">
+    <div className="h-auto w-full flex flex-col border gap-4 text-center ">
+  
+    <p className="w-full text-lg tracking-wide" key={activeTestimony?.id}>
+    {activeTestimony?.quote}
+
+    </p>
+    <span>{activeTestimony?.name}</span>
+  
+    </div>
 </div>
 
 
